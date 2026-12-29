@@ -10,8 +10,8 @@ https://github.com/admonstrator/LinkWRT | git@github.com:admonstrator/LinkWRT) f
 esac
 none=0000000000000000000000000000000000000000
 fork_only() {
-	git cat-file -e "$1:docs/entscheidungen.md" 2>/dev/null ||
-		git show "$1:CLAUDE.md" 2>/dev/null | grep -q 'docs/entscheidungen\.md' ||
+	git cat-file -e "$1:docs/fork-decisions.md" 2>/dev/null ||
+		git show "$1:CLAUDE.md" 2>/dev/null | grep -q 'docs/fork-decisions\.md' ||
 		git show "$1:scripts/hooks/pre-push" 2>/dev/null | grep -q 'admonstrator/LinkWRT'
 }
 while read -r _ new ref old; do

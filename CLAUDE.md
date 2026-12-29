@@ -70,12 +70,13 @@ This part belongs to the fork (`origin`), not to upstream (E1).
 - Take upstream's news with a merge of `upstream/main`. Never "Discard commits" on GitHub.
 - `gh pr create` always with `--repo`. In each clone once: `cp scripts/hooks/pre-push .git/hooks/` and
   `gh repo set-default admonstrator/LinkWRT`. A copy, because upstream's branches have another hook.
-- Decisions: `docs/entscheidungen.md` (E numbers, one line each) and upstream's `docs/DECISIONS.md`
+- Decisions: `docs/fork-decisions.md` (E numbers, one line each) and upstream's `docs/DECISIONS.md`
   (M, C, U). Each fact has one place; elsewhere only its number.
 - Before a change to behavior, texts, data or structure: use the skill `projektwissen` and check both
   files. If a decision stands against the change, do not build it. Ask.
 - When the person you work for decides something: record it with the skill, in English. Code says only
   `see E12`.
-- Before you say that the work is done: run `wissen.py pruefen` from the skill.
+- Always give the skill's script the file: `wissen.py --datei docs/fork-decisions.md <command>`. Without it,
+  the script takes upstream's `docs/DECISIONS.md`. Run `pruefen` before you say that the work is done.
 - `docs/DEVELOPMENT.md` and `docs/MAINTAINER-WORKFLOW.md` still name files and repositories of
   MilkFlint4. Where they differ, the code and `AGENTS.md` are right.
