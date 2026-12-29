@@ -4,6 +4,8 @@ One repository for the firmware of all our routers. Build notes: @AGENTS.md
 
 ## Where you may write
 - Push, tag, release, and `gh api` writes: only `REFFIXX/LinkWRT` and `REFFIXX/LinkUI`.
+- In this fork, branches and pull requests may also go to `admonstrator/LinkWRT` (`origin`).
+  No tags or releases there.
 - Read-only: MilkFlint4, MilkFlint2, MilkBerylAX, MilkBerylBeryl7, MilkBrume2, MilkBeryl,
   MilkUI. No push, tag, release, issue, comment, setting, deletion, or archive
   there, unless the owner asks for that one thing in a separate message.
@@ -60,3 +62,20 @@ image does not fit).
 ## Runner
 - Never `pull_request` on a self-hosted runner: it is a person's own PC.
 - Secrets never go in the repository, a log, or an image.
+
+## Project knowledge
+This part belongs to the fork (`origin`), not to upstream (E1).
+- Work for upstream: `git fetch upstream && git switch -c <name> --no-track upstream/main`. Never start
+  it from the fork's `main`. Work for the fork only: a branch `fork/<name>` from `origin/main`.
+- Take upstream's news with a merge of `upstream/main`. Never "Discard commits" on GitHub.
+- `gh pr create` always with `--repo`. In each clone once: `cp scripts/hooks/pre-push .git/hooks/` and
+  `gh repo set-default admonstrator/LinkWRT`. A copy, because upstream's branches have another hook.
+- Decisions: `docs/entscheidungen.md` (E numbers, one line each) and upstream's `docs/DECISIONS.md`
+  (M, C, U). Each fact has one place; elsewhere only its number.
+- Before a change to behavior, texts, data or structure: use the skill `projektwissen` and check both
+  files. If a decision stands against the change, do not build it. Ask.
+- When the person you work for decides something: record it with the skill, in English. Code says only
+  `see E12`.
+- Before you say that the work is done: run `wissen.py pruefen` from the skill.
+- `docs/DEVELOPMENT.md` and `docs/MAINTAINER-WORKFLOW.md` still name files and repositories of
+  MilkFlint4. Where they differ, the code and `AGENTS.md` are right.

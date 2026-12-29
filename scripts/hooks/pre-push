@@ -1,13 +1,27 @@
 #!/bin/sh
-# Only LinkWRT and LinkUI may get a push from here, and never a rewritten history or a moved tag.
-# In each clone once: git config core.hooksPath scripts/hooks
+# Only LinkWRT, LinkUI, and the fork admonstrator/LinkWRT may get a push from here, and never a rewritten history or a moved tag.
+# What only the fork has (its project knowledge, E1) stays on its main and on fork/... branches.
+# In each clone once: cp scripts/hooks/pre-push .git/hooks/
 url=$2
 case ${url%.git} in
-https://github.com/REFFIXX/LinkWRT | https://github.com/REFFIXX/LinkUI | git@github.com:REFFIXX/LinkWRT | git@github.com:REFFIXX/LinkUI) ;;
-*) echo "Not pushed: $url is not LinkWRT or LinkUI. See CLAUDE.md." >&2; exit 1 ;;
+https://github.com/REFFIXX/LinkWRT | https://github.com/REFFIXX/LinkUI | git@github.com:REFFIXX/LinkWRT | git@github.com:REFFIXX/LinkUI) fork= ;;
+https://github.com/admonstrator/LinkWRT | git@github.com:admonstrator/LinkWRT) fork=1 ;;
+*) echo "Not pushed: $url is not LinkWRT, LinkUI, or the fork. See CLAUDE.md." >&2; exit 1 ;;
 esac
 none=0000000000000000000000000000000000000000
+fork_only() {
+	git cat-file -e "$1:docs/entscheidungen.md" 2>/dev/null ||
+		git show "$1:CLAUDE.md" 2>/dev/null | grep -q 'docs/entscheidungen\.md' ||
+		git show "$1:scripts/hooks/pre-push" 2>/dev/null | grep -q 'admonstrator/LinkWRT'
+}
 while read -r _ new ref old; do
+	case $fork$ref in 1refs/tags/*) echo "Not pushed: the fork gets no tags. See CLAUDE.md." >&2; exit 1 ;; esac
+	if [ "$new" != "$none" ] && fork_only "$new"; then
+		case $fork$ref in
+		1refs/heads/main | 1refs/heads/fork/*) ;;
+		*) echo "Not pushed: $ref has files that belong only to the fork. Start the branch from upstream/main, or name it fork/... See CLAUDE.md." >&2; exit 1 ;;
+		esac
+	fi
 	[ "$old" != "$none" ] || continue
 	case $ref in refs/tags/*) echo "Not pushed: the tag ${ref#refs/tags/} is there already." >&2; exit 1 ;; esac
 	[ "$new" != "$none" ] || { [ "$ref" != refs/heads/main ] || { echo 'Not pushed: main cannot be deleted.' >&2; exit 1; }; continue; }
